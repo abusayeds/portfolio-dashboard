@@ -1,0 +1,1 @@
+export const BASE_URL = 'https://sayedsabbir5000.sobhoy.com'
