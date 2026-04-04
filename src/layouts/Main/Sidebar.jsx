@@ -1,36 +1,19 @@
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import logo from "../../assets/images/logo1.png";
 import { createElement, useState } from "react";
-import { routeLinkGenerators } from "../../utils/routeLinkGenerators";
-import { dashboardItems } from "../../constants/router.constants";
-import Swal from "sweetalert2";
 import { FiLogOut } from "react-icons/fi";
 import { MdOutlineArrowRight } from "react-icons/md";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import logo from "../../assets/images/logo1.png";
+import { dashboardItems } from "../../constants/router.constants";
 import { cn } from "../../lib/utils";
-import { useAppDispatch } from "../../redux/hooks";
-import { logOut } from "../../redux/features/authantication/authanticationSlice";
+import { routeLinkGenerators } from "../../utils/routeLinkGenerators";
 const Sidebar = () => {
-   const dispatch = useAppDispatch()
   const location = useLocation();
   const navigate = useNavigate();
   const [openNome, setOpenNome] = useState({});
   const handleLogOut = () => {
-    Swal.fire({
-      text: "Are you sure you want to logout?",
-      showCancelButton: true,
-      confirmButtonText: "     Sure    ",
-      cancelButtonText: "Cancel",
-      showConfirmButton: true,
-      confirmButtonColor: "#DC2626",
-      reverseButtons: true,
-    }).then((res) => {
-      if (res.isConfirmed) {
-        dispatch(logOut());
-        navigate("/auth");
-      }
-    });
+    navigate("/auth");
   };
- 
+
   return (
     <div className="fixed top-0 left-0 w-[326px] min-h-screen h-full p-6 pr-0 ">
       <div className="h-full flex flex-col justify-between bg-primary pt-[50px] border drop-shadow rounded-lg">
@@ -91,9 +74,9 @@ const Sidebar = () => {
                           className={({ isActive }) =>
                             isActive
                               ? "bg-playground text-white" +
-                                " w-full px-4 py-1 flex items-center justify-start gap-3 transition-all rounded-sm"
+                              " w-full px-4 py-1 flex items-center justify-start gap-3 transition-all rounded-sm"
                               : "text-[#646464] hover:text-white hover:bg-playground" +
-                                " w-full px-4 py-1 flex items-center justify-start gap-3 transition-all rounded-sm"
+                              " w-full px-4 py-1 flex items-center justify-start gap-3 transition-all rounded-sm"
                           }
                         >
                           <div>{createElement(subIcon, { size: "17" })}</div>
@@ -116,9 +99,9 @@ const Sidebar = () => {
                       className={({ isActive }) =>
                         isActive
                           ? "bg-playground text-white" +
-                            " w-full px-4 py-3 flex items-center justify-start gap-3 text-lg transition-all rounded-lg"
+                          " w-full px-4 py-3 flex items-center justify-start gap-3 text-lg transition-all rounded-lg"
                           : " hover:text-white text-[20px] hover:bg-playground" +
-                            " w-full px-4 py-3 flex items-center justify-start gap-3 text-lg transition-all rounded-lg"
+                          " w-full px-4 py-3 flex items-center justify-start gap-3 text-lg transition-all rounded-lg"
                       }
                     >
                       <div>{createElement(icon, { size: "20" })}</div>
